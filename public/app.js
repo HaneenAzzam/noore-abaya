@@ -169,7 +169,10 @@ function showResults(list, label) {
   $('#searchRes').innerHTML = list.length ? list.map(p => `<button class="sr" data-qv="${p.id}"><img src="${p.img}" alt=""><span><b>${p.name}</b><small>${p.title} • ${fmt(p.price)}</small></span></button>`).join('') : '<p>ما لقينا نتائج، جربي كلمة ثانية.</p>';
   if (label) $('#searchRes').insertAdjacentHTML('afterbegin', `<p style="padding:10px 6px 0;text-align:start;font-weight:500">${label}</p>`);
 }
-$('#searchBtn').addEventListener('click', () => { open('search'); showResults(PRODUCTS); });
+const openSearch = () => { open('search'); showResults(PRODUCTS); };
+$('#searchBtn').addEventListener('click', openSearch);
+$$('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
+$$('[data-filter-link]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.filterLink)));
 $('#searchIn').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
   showResults(PRODUCTS.filter(p => (p.name + p.title + p.catName + p.desc).toLowerCase().includes(q)));
@@ -199,6 +202,15 @@ $('#menuNav').addEventListener('click', e => { if (e.target.closest('a')) closeA
   const row = w.map(x => `<span>${x}</span>`).join('');
   $('.marq__t').innerHTML = row.repeat(3) + row.repeat(3);
 })();
+
+/* count-up (ideeps behaviors) */
+$$('.hero-tiles b,.stats b').forEach(el => {
+  const n = parseInt(el.textContent, 10);
+  if (!/^\d+$/.test(el.textContent.trim()) || !n) return;
+  let t0; const step = t => { t0 ??= t; const k = Math.min((t - t0) / 900, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0';
+  const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { requestAnimationFrame(step); o.disconnect(); } }); o.observe(el);
+});
 
 /* newsletter (demo) */
 $('#newsForm').addEventListener('submit', e => {
