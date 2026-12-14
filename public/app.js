@@ -105,7 +105,7 @@ $('#wishBtn').addEventListener('click', () => {
 });
 
 /* cart */
-function addToCart(id, q = 1) { cart[id] = (cart[id] || 0) + q; save(); updateBadges(); renderCart(); toast('أُضيفت إلى السلة ✓'); open('drawer'); }
+function addToCart(id, q = 1) { cart[id] = (cart[id] || 0) + q; save(); updateBadges(); renderCart(); open('drawer'); }
 function setQty(id, q) { if (q <= 0) delete cart[id]; else cart[id] = q; save(); updateBadges(); renderCart(); }
 function renderCart() {
   const ids = Object.keys(cart);
@@ -135,11 +135,13 @@ $('#drawer').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]'); if (rm) setQty(+rm.dataset.rm, 0);
   if (e.target.closest('[data-go]')) { closeAll(); $('#shop').scrollIntoView({ behavior: 'smooth' }); }
 });
-$('#cartBtn').addEventListener('click', () => { renderCart(); open('drawer'); });
+const openCart = () => { renderCart(); open('drawer'); };
+$('#cartBtn').addEventListener('click', openCart);
+$$('[data-open-cart]').forEach(b => b.addEventListener('click', openCart));
 function updateBadges() {
   const c = Object.values(cart).reduce((a, b) => a + b, 0);
   const cc = $('#cartCount'), wc = $('#wishCount');
-  cc.hidden = !c; cc.textContent = c; wc.hidden = !wish.length; wc.textContent = wish.length;
+  cc.hidden = !c; cc.textContent = c; const bc = $('#barCount'); bc.hidden = !c; bc.textContent = c; wc.hidden = !wish.length; wc.textContent = wish.length;
 }
 
 /* quick view */
