@@ -1,0 +1,25 @@
+# Dependencies and caches (none are needed today, kept for future tooling)
+node_modules/
+.npm/
+.cache/
+
+
+# Hosting tool folders
+.netlify/
+.vercel/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets, never commit
+.env
+.env.*
+
+# Old packaged copy of public/
+public.zip
+

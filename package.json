@@ -1,0 +1,8 @@
+{
+  "name": "noore-abaya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "إعادة تصميم متجر nooré abaya: موقع ثابت عربي RTL بدون خطوة بناء.",
+  "type": "module",
+  "scripts": { "dev": "node scripts/serve.mjs", "start": "node scripts/serve.mjs" }
+}
