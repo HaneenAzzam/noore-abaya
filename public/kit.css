@@ -259,7 +259,7 @@ em { color: var(--rose-d); font-style: normal; }
   .drawer, .modal { z-index: 120; }
   .veil { z-index: 110; }
   .search { z-index: 130; }
-  .head__act .icon-btn:nth-child(3) { display: none; }
+  #searchBtn, #cartBtn { display: none; }
 }
 
 /* phone: toast drops from the top so it never covers the bottom bar or the cart's checkout button */
@@ -267,3 +267,103 @@ em { color: var(--rose-d); font-style: normal; }
   .toast { bottom: auto; top: calc(var(--header-h) + 8px); transform: translateY(-16px); }
   .toast.on { transform: none; }
 }
+
+/* =====================================================================
+   REFERENCE LAYOUT (purpleabaya.online): slim header, full-width banner, categories right under it,
+   straight to the latest products, quiet dark footer, dark-mode switch. Everything else is trimmed.
+   ===================================================================== */
+.head { background: rgba(255, 255, 255, .94); }
+.head__in { gap: 20px; }
+.nav { margin-inline: auto; }
+.head__act { margin-inline-start: 0; }
+.header-search { display: none !important; }
+
+/* nav dropdown (like «عبايات صيفية ⌄») */
+.nav__dd { position: relative; }
+.nav__dt { gap: 4px; }
+.nav__dt svg { width: 14px; height: 14px; transition: transform var(--dur) var(--ease); }
+.nav__dd:hover .nav__dt svg, .nav__dd:focus-within .nav__dt svg { transform: rotate(180deg); }
+.nav__menu { position: absolute; top: 100%; inset-inline-start: 0; min-width: 190px; padding: 6px; margin-top: 4px; background: #fff; border: 1px solid var(--edge); border-radius: var(--r-lg); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1); opacity: 0; visibility: hidden; transform: translateY(6px); transition: all var(--dur) var(--ease); z-index: 60; }
+.nav__dd:hover .nav__menu, .nav__dd:focus-within .nav__menu { opacity: 1; visibility: visible; transform: none; }
+.nav__dd::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 8px; }
+.nav__menu a { display: flex; width: 100%; height: 38px; }
+
+/* full-width banner: the store's own picture, the whole thing clickable */
+.hero-banner { display: block; width: 100%; background: var(--dark); overflow: hidden; }
+.hero-banner img { width: 100%; aspect-ratio: 1340 / 500; max-height: 560px; object-fit: cover; object-position: center; transition: transform .8s var(--ease-out); }
+.hero-banner:hover img { transform: scale(1.015); }
+@media (max-width: 700px) { .hero-banner img { aspect-ratio: auto; height: 210px; object-position: 100% center; } }
+
+/* categories hug the banner */
+#categories { padding-block: 40px 8px; }
+#categories .sec__h { margin-bottom: 28px; }
+#categories .cats { margin-bottom: 0; gap: clamp(20px, 5vw, 64px); }
+.cat span { width: clamp(104px, 12vw, 140px); }
+.cat b { font-size: 15.5px; }
+
+/* products: «أحدث المنتجات» — big, plain cards; image beside the details on desktop */
+#shop { padding-block-start: 40px; }
+.sec__h--row h2 { font-size: clamp(24px, 2.6vw, 32px); }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { flex-direction: row; gap: 16px; padding: 14px; }
+  .card__m { flex: 0 0 44%; aspect-ratio: 3 / 4; }
+  .card__b { padding: 8px 4px 4px; }
+  .card__t { font-size: 20px; line-height: 1.6; min-height: 0; margin-top: 2px; }
+  .card__c { font-size: 13px; }
+  .card__f { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 14px; }
+  .price b { font-size: 24px; }
+  .add { width: 100%; height: 48px; justify-content: center; font-size: 15px; }
+}
+.add { background: var(--wine); }
+
+/* trust strip */
+.sec--perks { padding-block: 24px var(--sec-pad); }
+.sec--perks .perks { margin-top: 0; }
+
+/* footer: quiet and dark, like the reference */
+.foot { background: var(--dark); color: #cdbdb8; border-top: 0; padding-top: 56px; }
+.foot .brand { color: #fff; }
+.foot h4 { color: #fff; }
+.foot a { color: #cdbdb8; }
+.foot a:hover { color: var(--rose); }
+.foot__in { grid-template-columns: 1.4fr 1fr 1fr; }
+.foot__b p { max-width: 320px; font-size: 14px; }
+.foot__soc { display: flex; gap: 10px; margin-top: 16px; }
+.foot__soc a { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.foot__soc a:hover { background: var(--rose); border-color: var(--rose); color: var(--dark); }
+.foot__soc svg { width: 20px; height: 20px; }
+.foot__wa { display: inline-flex; align-items: center; gap: 12px; }
+.foot__wa svg { width: 40px; height: 40px; padding: 9px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; }
+.foot__fl, .foot__c { color: #9d8c88; }
+.foot__c { border-top-color: rgba(255, 255, 255, .1); }
+@media (max-width: 1000px) { .foot__in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .foot__in { grid-template-columns: 1fr; } }
+
+/* ---------- dark mode (switch in the header) ---------- */
+html.dark { color-scheme: dark; }
+.dark body { background: #130910; color: #f1e6e0; }
+.dark .head { background: rgba(26, 13, 19, .92); border-color: rgba(255, 255, 255, .08); }
+.dark .brand, .dark .sec__h h2, .dark h3, .dark .card__t, .dark .price b, .dark .nav a, .dark .steps h3, .dark .quote h3, .dark .cat b { color: #f6ece6; }
+.dark .nav a:hover, .dark .nav a.on { background: rgba(255, 255, 255, .07); color: var(--rose); }
+.dark .icon-btn:hover { background: rgba(255, 255, 255, .08); }
+.dark .nav__menu, .dark .card, .dark .perk, .dark .steps li, .dark .acc details, .dark .tabs button, .dark .sort select, .dark .cat span { background: #1d0f16; border-color: rgba(255, 255, 255, .09); color: #f1e6e0; }
+.dark .card__m { background: #2a1620; }
+.dark .badge, .dark .card__a button { background: rgba(29, 15, 22, .92); color: #f1e6e0; border-color: rgba(255, 255, 255, .12); }
+.dark .card__a button:hover, .dark .tabs button.on { background: var(--rose); color: var(--dark); border-color: var(--rose); }
+.dark .add { background: var(--rose); color: var(--dark); }
+.dark .add:hover { background: var(--blush); }
+.dark .sec--tint { background: #1a0d13; }
+.dark .card__c, .dark .sort, .dark .perk span, .dark .quote p, .dark .quote footer small, .dark .acc details p { color: #b9a8a3; }
+.dark .acc details[open] { background: var(--wine); border-color: var(--wine); }
+.dark .perk svg { background: rgba(255, 255, 255, .08); color: var(--rose); }
+.dark .sec__h small { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); color: var(--rose); }
+.dark em { color: var(--rose); }
+.dark .drawer, .dark .modal__in, .dark .search__box { background: #1a0d13; color: #f1e6e0; }
+.dark .drawer > footer, .dark .bar { background: #1a0d13; border-color: rgba(255, 255, 255, .08); }
+.dark .search__box input, .dark .qty, .dark .toast { background: #2a1620; color: #f1e6e0; border-color: rgba(255, 255, 255, .1); }
+.dark .bar__i { color: #d8c9c3; }
+.dark .modal__t h3, .dark .modal__t p, .dark .drawer h3 { color: #f6ece6; }
+.dark .modal__img { background: #2a1620; }
+.dark .sr:hover { background: #2a1620; }
+.dark .btn--plum { background: var(--rose); color: var(--dark); }

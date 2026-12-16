@@ -198,12 +198,6 @@ $('#menuNav').addEventListener('click', e => { if (e.target.closest('a')) closeA
   go(0); auto();
 })();
 
-/* marquee */
-(() => {
-  const w = ['عبايات رسمية', 'عبايات ملونة', 'طرحة متناسقة مع كل عباية', 'شحن خلال 2–5 أيام', 'خامات فاخرة', 'تفاصيل يدوية'];
-  const row = w.map(x => `<span>${x}</span>`).join('');
-  $('.marq__t').innerHTML = row.repeat(3) + row.repeat(3);
-})();
 
 /* count-up (ideeps behaviors) */
 $$('.hero-tiles b,.stats b').forEach(el => {
@@ -214,21 +208,20 @@ $$('.hero-tiles b,.stats b').forEach(el => {
   const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { requestAnimationFrame(step); o.disconnect(); } }); o.observe(el);
 });
 
-/* newsletter (demo) */
-$('#newsForm').addEventListener('submit', e => {
-  e.preventDefault(); const m = $('#newsMail').value.trim(), out = $('#newsMsg');
-  if (!/^\S+@\S+\.\S+$/.test(m)) { out.textContent = 'تأكدي من كتابة البريد بشكل صحيح.'; return; }
-  out.textContent = 'تم الاشتراك، شكرًا لك! ✓'; e.target.reset();
-});
 
 /* header + reveal + active nav */
 const head = $('#head');
 addEventListener('scroll', () => head.classList.toggle('stuck', scrollY > 10), { passive: true });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => io.observe(el));
-const links = $$('#nav a');
+const links = $$('#nav > a');
 const so = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-links.forEach(a => { const t = $(a.getAttribute('href')); if (t) so.observe(t); });
+links.forEach(a => { const id = a.getAttribute('href'); const t = id && id.length > 1 ? $(id) : null; if (t) so.observe(t); });
+
+/* dark mode (as on the reference store) */
+const root = document.documentElement;
+if (load('noore.theme', 'light') === 'dark') root.classList.add('dark');
+$('#themeBtn').addEventListener('click', () => { root.classList.toggle('dark'); localStorage.setItem('noore.theme', JSON.stringify(root.classList.contains('dark') ? 'dark' : 'light')); });
 
 render(); renderCart(); updateBadges();
 })();

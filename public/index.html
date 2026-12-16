@@ -15,17 +15,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap topbar__in">
-    <a href="tel:+966570271160" class="topbar__tel" dir="ltr">+966 57 027 1160</a>
-    <p>شحن خلال 2–5 أيام عمل • طرحة متناسقة مع كل عباية</p>
-    <div class="topbar__soc">
-      <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener" aria-label="إنستغرام">إنستغرام</a>
-      <a href="https://www.tiktok.com/@nooreabaya4" target="_blank" rel="noopener" aria-label="تيك توك">تيك توك</a>
-    </div>
-  </div>
-</div>
-
 <header class="head" id="head">
   <div class="wrap head__in">
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">
@@ -37,14 +26,20 @@
     </a>
     <nav class="nav" id="nav">
       <a href="#top">الرئيسية</a>
-      <a href="#categories">الأقسام</a>
-      <a href="#shop">المنتجات</a>
-      <a href="#how">كيف أطلب؟</a>
+      <div class="nav__dd">
+        <a href="#shop" class="nav__dt" data-filter-link="all">عبايات <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="nav__menu">
+          <a href="#shop" data-filter-link="formal">عبايات رسمية</a>
+          <a href="#shop" data-filter-link="color">عبايات ملونة</a>
+          <a href="#shop" data-filter-link="all">كل التصاميم</a>
+        </div>
+      </div>
+      <a href="#shop" data-filter-link="all">أحدث المنتجات</a>
       <a href="#reviews">آراء العميلات</a>
       <a href="#faq">أسئلة شائعة</a>
     </nav>
-    <button class="header-search" data-open-search aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>ابحثي عن عباية...</span></button>
     <div class="head__act">
+      <button class="icon-btn" id="themeBtn" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500Z"/></svg></button>
       <button class="icon-btn" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
       <button class="icon-btn" id="wishBtn" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z"/></svg><b class="dot" id="wishCount" hidden>0</b></button>
       <button class="icon-btn" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="dot" id="cartCount" hidden>0</b></button>
@@ -54,43 +49,15 @@
 
 <main id="top">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__txt reveal">
-      <span class="chip chip--line"><i></i> تشكيلة جديدة • عبايات رسمية وملونة</span>
-      <h1>عبايات مصممة <br>عشان تكونين <em>مختلفة</em></h1>
-      <p>خامات فاخرة وتفاصيل مشغولة بعناية، تجمع بين الأناقة والراحة في كل إطلالة، وتجيك مع طرحة متناسقة.</p>
-      <div class="hero__cta">
-        <a href="#shop" class="btn btn--plum">تسوقي الآن <svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
-        <a href="#how" class="btn btn--ghost">كيف أطلب؟</a>
-      </div>
-      <button class="hero-search" data-open-search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>ابحثي: أسود، كحلي، حرير، عنابي...</span><b>بحث</b></button>
-      <div class="hero-cats"><span>الأكثر بحثًا:</span><a href="#shop" data-filter-link="formal">عبايات رسمية</a><a href="#shop" data-filter-link="color">عبايات ملونة</a><a href="#shop" data-filter-link="all">كل التصاميم</a></div>
-    </div>
-    <div class="hero__vis reveal">
-      <div class="arch"><img src="assets/p6.jpg" alt="عباية كحلي بتطريز على الأكمام" fetchpriority="high"></div>
-      <div class="float float--a"><img src="assets/p4.jpg" alt=""><div><b>Nooré 4</b><small>عنابي • نص بشت</small></div></div>
-      <div class="float float--b"><svg viewBox="0 0 24 24"><path d="M5 12.500 10 17.500 19 7"/></svg><span>دفع آمن<br><small>مدى • Apple Pay • STC Pay</small></span></div>
-      <div class="seal"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#c" startOffset="0">NOORÉ ABAYA ✦ NOORÉ ABAYA ✦ NOORÉ ABAYA ✦</textPath></text></svg><b>n</b></div>
-    </div>
-  </div>
-  <div class="wrap"><ul class="hero-tiles">
-    <li><b>6</b><span>تصاميم مختارة</span></li>
-    <li><b dir="ltr">2–5</b><span>أيام تنفيذ وشحن</span></li>
-    <li><b>✦</b><span>طرحة متناسقة مع كل عباية</span></li>
-    <li><b>✓</b><span>دفع آمن ومرن</span></li>
-  </ul></div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marq" aria-hidden="true"><div class="marq__t"></div></div>
+<!-- BANNER -->
+<a class="hero-banner" href="#shop" aria-label="تسوقي أحدث العبايات">
+  <img src="assets/o8.webp" alt="nooré abaya: حضورك أجمل مع التفاصيل الصح" fetchpriority="high">
+</a>
 
 <!-- CATEGORIES -->
 <section class="sec" id="categories">
   <div class="wrap">
     <header class="sec__h reveal">
-      <small>أقسامنا</small>
       <h2>تسوقي <em>حسب القسم</em></h2>
     </header>
     <div class="cats reveal">
@@ -99,48 +66,6 @@
       <button class="cat" data-filter="all"><span><img src="assets/o7.webp" alt=""></span><b>كل التصاميم</b><small>6 منتجات</small></button>
     </div>
 
-    <div class="promo">
-      <article class="pcard pcard--light reveal">
-        <div class="pcard__t">
-          <span class="chip chip--gold">الأكثر طلبًا</span>
-          <h3>عبايات <em>رسمية</em> <br>لإطلالة المناسبات</h3>
-          <p>كريب إندونيسي لامع وجاكار منقوش بتفاصيل يدوية.</p>
-          <button class="btn btn--plum btn--sm" data-filter="formal">تسوقي المجموعة</button>
-        </div>
-        <img src="assets/o10.webp" alt="">
-      </article>
-      <article class="pcard pcard--dark reveal">
-        <div class="pcard__t">
-          <span class="chip chip--gold">للاستخدام اليومي</span>
-          <h3>عبايات <em>ملونة</em> <br>بخامات باردة</h3>
-          <p>حرير أرمي وكريب خفيف يناسب الأجواء الحارة.</p>
-          <button class="btn btn--rose btn--sm" data-filter="color">تسوقي المجموعة</button>
-        </div>
-        <img src="assets/o6.webp" alt="">
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="sec sec--tint" id="about">
-  <div class="wrap about">
-    <div class="about__vis reveal">
-      <img class="a1" src="assets/o3.webp" alt="">
-      <img class="a2" src="assets/o2.webp" alt="">
-      <img class="a3" src="assets/o1.webp" alt="">
-    </div>
-    <div class="about__txt reveal">
-      <small>عن متجرنا</small>
-      <h2>رحلتك نحو <em>أناقة بلا عناء</em></h2>
-      <p>نوفر لك تشكيلة مميزة من العبايات المختارة بعناية، بتصاميم تجمع بين الأناقة والراحة وجودة التفاصيل، عشان تكمّل إطلالتك وتناسب يومك ومناسباتك بكل ذوق وفخامة.</p>
-      <div class="stats">
-        <div><b>6</b><span>تصاميم حصرية</span></div>
-        <div><b dir="ltr">2–5</b><span>أيام تنفيذ وشحن</span></div>
-        <div><b>✦</b><span>طرحة متناسقة مع كل عباية</span></div>
-      </div>
-      <p class="sign">nooré abaya</p>
-    </div>
   </div>
 </section>
 
@@ -148,7 +73,7 @@
 <section class="sec" id="shop">
   <div class="wrap">
     <header class="sec__h sec__h--row reveal">
-      <div><small>منتجاتنا</small><h2>الأكثر <em>طلبًا</em></h2></div>
+      <div><h2>أحدث <em>المنتجات</em></h2></div>
       <label class="sort"><span>ترتيب</span>
         <select id="sort">
           <option value="rec">مقترحاتنا</option>
@@ -167,31 +92,9 @@
   </div>
 </section>
 
-<!-- BANNER -->
-<section class="banner">
+<!-- PERKS -->
+<section class="sec sec--perks">
   <div class="wrap">
-    <div class="banner__box reveal">
-      <img class="b-l" src="assets/o6.webp" alt="">
-      <div class="banner__c">
-        <small>كل مناسبة لها عبايتها</small>
-        <h2>حضورك أجمل مع <em>التفاصيل الصح</em></h2>
-        <p>قماش بارد وخفيف، قصّة مريحة، وتطريز يدوي على الأكمام. اختاري اللي يشبهك.</p>
-        <a href="#shop" class="btn btn--rose">اكتشفي التشكيلة</a>
-      </div>
-      <img class="b-r" src="assets/o7.webp" alt="">
-    </div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <header class="sec__h reveal"><small>طلبك سهل</small><h2>اطلبي في <em>3 خطوات</em></h2></header>
-    <ol class="steps">
-      <li class="reveal"><i>1</i><h3>اختاري عبايتك</h3><p>تصفحي الأقسام وشوفي التفاصيل والخامة من نافذة العرض السريع.</p></li>
-      <li class="reveal"><i>2</i><h3>أضيفيها للسلة</h3><p>عدّلي الكمية وراجعي المجموع، وكل شي واضح قبل ما تكملين.</p></li>
-      <li class="reveal"><i>3</i><h3>أكدي الطلب</h3><p>أرسلي طلبك بضغطة وحدة عبر واتساب، ويوصلك خلال 2–5 أيام عمل.</p></li>
-    </ol>
     <div class="perks">
       <div class="perk reveal"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.500"/><circle cx="17" cy="17.500" r="1.500"/></svg><div><b>شحن سريع</b><span>من 2 إلى 5 أيام عمل</span></div></div>
       <div class="perk reveal"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>دفع مرن</b><span>مدى، بطاقات، STC Pay، Apple Pay</span></div></div>
@@ -211,35 +114,6 @@
       <button class="rev__a rev__a--dark" id="revNext" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
     </div>
     <div class="rev__d" id="revDots"></div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<section class="sec" id="blog">
-  <div class="wrap">
-    <header class="sec__h sec__h--row reveal">
-      <div><small>المدونة</small><h2>أحدث <em>المقالات</em></h2></div>
-      <a class="btn btn--plum btn--sm" href="https://noore-abaya.com/blog" target="_blank" rel="noopener">كل المقالات</a>
-    </header>
-    <div class="blog">
-      <a class="post reveal" href="https://noore-abaya.com/blog" target="_blank" rel="noopener"><img src="assets/o2.webp" alt=""><span class="chip chip--gold">خامات</span><h3>كيف تختارين قماش العباية المناسب لصيفك؟</h3><u>اقرأي المزيد</u></a>
-      <a class="post reveal" href="https://noore-abaya.com/blog" target="_blank" rel="noopener"><img src="assets/o1.webp" alt=""><span class="chip chip--gold">عناية</span><h3>طريقة غسل وتخزين العباية للحفاظ على جودتها</h3><u>اقرأي المزيد</u></a>
-      <a class="post reveal" href="https://noore-abaya.com/blog" target="_blank" rel="noopener"><img src="assets/o5.webp" alt=""><span class="chip chip--gold">تنسيق</span><h3>أفكار لتنسيق العباية السوداء بإطلالات مختلفة</h3><u>اقرأي المزيد</u></a>
-    </div>
-  </div>
-</section>
-
-<!-- INSTAGRAM -->
-<section class="sec sec--tint" id="insta">
-  <div class="wrap">
-    <header class="sec__h reveal"><small>تابعينا</small><h2>على <em>إنستغرام</em></h2></header>
-    <div class="insta reveal">
-      <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener"><img src="assets/p1.jpg" alt=""></a>
-      <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener"><img src="assets/p4.jpg" alt=""></a>
-      <a class="big" href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener"><img src="assets/o3.webp" alt=""><span>@nooreabaya2025</span></a>
-      <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener"><img src="assets/p6.jpg" alt=""></a>
-      <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener"><img src="assets/p3.jpg" alt=""></a>
-    </div>
   </div>
 </section>
 
@@ -265,32 +139,20 @@
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="news">
-  <div class="wrap news__in reveal">
-    <small>القائمة البريدية</small>
-    <h2>اشتركي ليصلك <em>كل جديد</em></h2>
-    <p>أول من يعرف بالتصاميم الجديدة والعروض.</p>
-    <form id="newsForm" novalidate>
-      <input type="email" id="newsMail" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>
-      <button class="btn btn--rose" type="submit">اشتراك</button>
-    </form>
-    <p class="news__msg" id="newsMsg" role="status"></p>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
   <div class="wrap foot__in">
     <div class="foot__b">
       <a href="#top" class="brand brand--l"><img src="assets/logo.webp" alt="" width="46" height="46"><span>nooré <small>abaya</small></span></a>
-      <p>عبايات نسائية أنيقة بتصاميم تجمع بين الفخامة والراحة.</p>
-      <p class="foot__fl">وثيقة العمل الحر: FL-392448636</p>
+      <p>متجر عبايات نسائية أنيقة بتصاميم تجمع بين الفخامة والراحة.</p>
+      <div class="foot__soc">
+        <a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><circle cx="16.800" cy="7.200" r=".6"/></svg></a>
+        <a href="https://www.tiktok.com/@nooreabaya4" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500M14 4c.4 2.400 2 3.800 4.500 4"/></svg></a>
+      </div>
     </div>
-    <div><h4>الصفحات</h4><a href="#top">الرئيسية</a><a href="#shop">المنتجات</a><a href="#faq">أسئلة شائعة</a></div>
-    <div><h4>روابط مهمة</h4><a href="https://noore-abaya.com/blog" target="_blank" rel="noopener">المدونة</a><a href="https://noore-abaya.com/سياسه-الاستبدال-والاسترجاع/page-903978731" target="_blank" rel="noopener">من نحن؟</a><a href="https://noore-abaya.com/سياسة-الاستخدام-والخصوصية/page-130989556" target="_blank" rel="noopener">سياسة الاستبدال والاسترجاع</a></div>
-    <div><h4>تواصل معنا</h4><a href="tel:+966570271160" dir="ltr">+966 57 027 1160</a><a href="https://www.instagram.com/nooreabaya2025" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.tiktok.com/@nooreabaya4" target="_blank" rel="noopener">تيك توك</a></div>
+    <div><h4>روابط مهمة</h4><a href="https://noore-abaya.com/blog" target="_blank" rel="noopener">المدونة</a><a href="https://noore-abaya.com/سياسه-الاستبدال-والاسترجاع/page-903978731" target="_blank" rel="noopener">من نحن؟</a><a href="https://noore-abaya.com/سياسة-الاستخدام-والخصوصية/page-130989556" target="_blank" rel="noopener">سياسة الاستبدال والاسترجاع</a><a href="#faq">أسئلة شائعة</a></div>
+    <div><h4>تواصل معنا</h4><a class="foot__wa" href="https://wa.me/966570271160" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.200-4.200A8 8 0 1 1 8.300 18.900L4 20Z"/></svg><span dir="ltr">+966 57 027 1160</span></a><p class="foot__fl">وثيقة العمل الحر: FL-392448636</p></div>
   </div>
   <div class="wrap foot__c"><span>جميع الحقوق محفوظة © 2026 nooré abaya</span><span>تصميم عرض تجريبي لإعادة تصميم المتجر</span></div>
 </footer>
